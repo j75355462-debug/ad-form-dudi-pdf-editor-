@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dudi PDF Editor — Advertising Application Form</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .plan-radio:checked + .plan-card {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.2);
+        }
+        .plan-radio:checked + .plan-card .check-badge {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+        .duration-radio:checked + .duration-pill {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border-color: #1e3a8a;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+        }
+        .scope-radio:checked + .scope-card {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14);
+        }
+        .format-radio:checked + .format-card {
+            border-color: #059669;
+            background-color: #ecfdf5;
+            color: #065f46;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85) translateY(15px); }
+            70% { opacity: 1; transform: scale(1.02) translateY(0); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes tickBounce {
+            0% { transform: scale(0); }
+            60% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop-in { animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-tick { animation: tickBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Top Brand Navigation Bar -->
+    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="https://dudipdfeditor.in/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 to-indigo-900 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-file-pdf text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight block leading-none">Dudi PDF Editor</span>
+                    <span class="text-[11px] font-semibold text-blue-700 tracking-wide uppercase">India Advertising Portal</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" onclick="resetFormFresh()" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-2 rounded-xl transition cursor-pointer">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>नया विज्ञापन (New Ad)</span>
+                </button>
+                <a href="https://wa.me/919950573427" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-2 rounded-xl transition">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>9950573427</span>
+                </a>
+                <a href="https://dudipdfeditor.in/" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-blue-700 bg-slate-100 hover:bg-blue-50 px-3 py-2 rounded-xl transition">
+                    <span>Website</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner Header -->
+    <header class="bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-900 text-white pt-10 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold mb-4">
+                <i class="fa-solid fa-bolt"></i>
+                <span>किफायती विज्ञापन प्लान ₹100/माह से शुरू • 100% Fixed Rate</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight max-w-3xl">
+                अपने बिज़नेस, दुकान, स्कूल या ब्रांड का विज्ञापन Dudi PDF Editor पर लगाएं
+            </h1>
+            <p class="mt-3 text-sm sm:text-base text-blue-100/90 max-w-2xl leading-relaxed">
+                कोई छिपा हुआ या प्रति-क्लिक (CPC) चार्ज नहीं। यदि आपके पास बैनर डिज़ाइन नहीं है, तो बस अपनी <strong>अधिकतम 2 फोटो (JPG/PNG) और जानकारी</strong> दें, हमारी टीम खुद आपका विज्ञापन तैयार करके लाइव करेगी!
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-2.5 text-xs font-medium text-blue-100">
+                <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-xl">
+                    <i class="fa-solid fa-indian-rupee-sign text-amber-300"></i> 100% Fixed Monthly Rate
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-xl">
+                    <i class="fa-solid fa-wand-magic-sparkles text-emerald-300"></i> फ्री बैनर / इमेज डिज़ाइन सहायता
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-xl">
+                    <i class="fa-solid fa-shield-check text-sky-300"></i> Ad लाइव होने व Proof मिलने के बाद भुगतान
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-8 pb-16 relative z-20">
+
+        <!-- Required Field Legend -->
+        <div class="mb-4 px-4 py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span>जिन फ़ील्ड्स पर <strong class="text-red-600 text-sm">*</strong> लगा है उन्हें भरना अनिवार्य (Required) है, बाकी जानकारी वैकल्पिक है।</span>
+            <span class="font-semibold text-blue-700"><i class="fa-solid fa-lock mr-1"></i>आपकी जानकारी पूर्णतः सुरक्षित है</span>
+        </div>
+
+        <!-- Custom Alert / Error Banner -->
+        <div id="formErrorBanner" class="hidden mb-6 rounded-2xl bg-red-50 border border-red-200 p-4 shadow-md flex items-start gap-3" role="alert">
+            <div class="w-8 h-8 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="flex-1">
+                <h3 class="text-sm font-bold text-red-900">कृपया नीचे दी गई आवश्यक जानकारी जांचें</h3>
+                <p id="formErrorText" class="text-xs sm:text-sm text-red-700 mt-0.5"></p>
+            </div>
+            <button type="button" onclick="hideErrorBanner()" class="text-red-400 hover:text-red-700 p-1 rounded-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Two-Column Responsive Form -->
+        <form id="advertisingForm" novalidate enctype="multipart/form-data" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- LEFT COLUMN: All Steps (7 Columns) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- STEP 1: Target Location Scope & Plan Selection -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+                    <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-100">
+                        <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-bold text-sm flex items-center justify-center shadow-sm">1</span>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">लोकेशन कवरेज और विज्ञापन प्लान चुनें</h2>
+                            <p class="text-xs text-slate-500">Target Coverage &amp; Fixed Rate Plan</p>
+                        </div>
+                    </div>
+
+                    <!-- Location Scope -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-slate-800 mb-2">
+                            विज्ञापन कहाँ दिखाना चाहते हैं? (कवरेज क्षेत्र चुनें) <span class="text-red-600">*</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="targetScope" value="Specific City / Local Area" class="scope-radio sr-only" checked onchange="handleScopeChange()">
+                                <div class="scope-card p-3.5 rounded-xl border-2 border-slate-200 text-center transition">
+                                    <i class="fa-solid fa-city text-base mb-1 block"></i>
+                                    <span class="text-xs sm:text-sm font-extrabold block">खास शहर / लोकल क्षेत्र</span>
+                                    <span class="text-[10px] text-emerald-700 font-bold">लोकल क्षेत्र टार्गेट</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="targetScope" value="Specific State" class="scope-radio sr-only" onchange="handleScopeChange()">
+                                <div class="scope-card p-3.5 rounded-xl border-2 border-slate-200 text-center transition">
+                                    <i class="fa-solid fa-map-location-dot text-base mb-1 block"></i>
+                                    <span class="text-xs sm:text-sm font-extrabold block">चुना हुआ राज्य (State)</span>
+                                    <span class="text-[10px] text-blue-700 font-bold">पूरे राज्य में विज़िबिलिटी</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="targetScope" value="All India" class="scope-radio sr-only" onchange="handleScopeChange()">
+                                <div class="scope-card p-3.5 rounded-xl border-2 border-slate-200 text-center transition">
+                                    <i class="fa-solid fa-earth-asia text-base mb-1 block"></i>
+                                    <span class="text-xs sm:text-sm font-extrabold block">All India (पूरा भारत)</span>
+                                    <span class="text-[10px] text-indigo-700 font-bold">राष्ट्रीय स्तर कवरेज</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- City / State Name Input -->
+                        <div id="targetAreaInputBox" class="mt-3">
+                            <label for="targetAreaNames" class="block text-xs font-bold text-slate-700 mb-1">
+                                टार्गेट शहर / जिला / राज्य का नाम लिखें <span class="text-red-600">*</span>
+                            </label>
+                            <input type="text" id="targetAreaNames" placeholder="उदा. केवल हिसार / जयपुर शहर, या पूरा हरियाणा / राजस्थान" oninput="updateLiveSummary()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+                    </div>
+
+                    <!-- Plan Selection Cards (Auto-adjusted prices) -->
+                    <div class="space-y-3">
+                        <label class="block text-sm font-bold text-slate-800">विज्ञापन प्लेसमेंट प्लान चुनें <span class="text-red-600">*</span></label>
+
+                        <!-- Plan 1: Single Tool Budget Plan -->
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="plan" value="budget_single" class="plan-radio sr-only" checked onchange="handlePlanChange()">
+                            <div class="plan-card rounded-2xl border-2 border-amber-300/90 bg-amber-50/35 p-4 transition-all hover:border-blue-400">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex items-start gap-3">
+                                        <span class="check-badge w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-[10px] mt-0.5 shrink-0 transition">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                        <div>
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <span class="font-bold text-slate-900 text-sm sm:text-base">Single Tool – Budget Plan</span>
+                                                <span id="badgePlan1" class="px-2 py-0.5 rounded-md bg-amber-500 text-white text-[10px] font-extrabold uppercase">लोकल बजट प्लान</span>
+                                            </div>
+                                            <p class="text-xs text-slate-600 mt-1">सिर्फ <strong>एक चुने हुए Tool Page</strong> पर विज्ञापन। दुकान, स्कूल, कोचिंग व सेवा के लिए किफायती प्लान।</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <span id="priceCard_budget_single" class="text-base sm:text-lg font-extrabold text-amber-800 block">₹100</span>
+                                        <span id="subPrice_budget_single" class="text-[11px] text-slate-500">1M | ₹250 (3M) | ₹500 (6M)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Plan 2: Individual Tool Page (Standard) -->
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="plan" value="individual_tool" class="plan-radio sr-only" onchange="handlePlanChange()">
+                            <div class="plan-card rounded-2xl border-2 border-slate-200 p-4 transition-all hover:border-blue-400">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex items-start gap-3">
+                                        <span class="check-badge w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-[10px] mt-0.5 shrink-0 transition">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                        <div>
+                                            <span class="font-bold text-slate-900 text-sm sm:text-base block">एक Individual Tool Page (Standard)</span>
+                                            <p class="text-xs text-slate-600 mt-1">एक चुने हुए टूल पेज पर स्टैंडर्ड प्रायोरिटी प्लेसमेंट।</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <span id="priceCard_individual_tool" class="text-base sm:text-lg font-extrabold text-slate-900 block">₹300</span>
+                                        <span id="subPrice_individual_tool" class="text-[11px] text-slate-500">1M | ₹750 (3M) | ₹1,400 (6M)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Plan 3: Dudi PDF Hub -->
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="plan" value="pdf_hub" class="plan-radio sr-only" onchange="handlePlanChange()">
+                            <div class="plan-card rounded-2xl border-2 border-slate-200 p-4 transition-all hover:border-blue-400">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex items-start gap-3">
+                                        <span class="check-badge w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-[10px] mt-0.5 shrink-0 transition">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                        <div>
+                                            <span class="font-bold text-slate-900 text-sm sm:text-base block">Dudi PDF Hub पेज</span>
+                                            <p class="text-xs text-slate-600 mt-1">मुख्य PDF Tools Hub पेज पर हाई-विज़िबिलिटी विज्ञापन।</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <span id="priceCard_pdf_hub" class="text-base sm:text-lg font-extrabold text-slate-900 block">₹1,000</span>
+                                        <span id="subPrice_pdf_hub" class="text-[11px] text-slate-500">1M | ₹2,500 (3M) | ₹4,500 (6M)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Plan 4: All Tool Pages Package -->
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="plan" value="all_tools" class="plan-radio sr-only" onchange="handlePlanChange()">
+                            <div class="plan-card rounded-2xl border-2 border-slate-200 p-4 transition-all hover:border-blue-400">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex items-start gap-3">
+                                        <span class="check-badge w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-[10px] mt-0.5 shrink-0 transition">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                        <div>
+                                            <span class="font-bold text-slate-900 text-sm sm:text-base block">All Tool Pages पैकेज</span>
+                                            <p class="text-xs text-slate-600 mt-1">उपलब्ध सभी PDF टूल पेजों पर एक साथ विज्ञापन (Homepage/Hub छोड़कर)।</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <span id="priceCard_all_tools" class="text-base sm:text-lg font-extrabold text-slate-900 block">₹1,500</span>
+                                        <span id="subPrice_all_tools" class="text-[11px] text-slate-500">1M | ₹3,750 (3M) | ₹7,000 (6M)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Plan 5: Homepage Premium -->
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="plan" value="homepage" class="plan-radio sr-only" onchange="handlePlanChange()">
+                            <div class="plan-card rounded-2xl border-2 border-slate-200 p-4 transition-all hover:border-blue-400">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex items-start gap-3">
+                                        <span class="check-badge w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-[10px] mt-0.5 shrink-0 transition">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                        <div>
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <span class="font-bold text-slate-900 text-sm sm:text-base">Homepage (प्रीमियम प्लेसमेंट)</span>
+                                                <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-bold uppercase">Top Spot</span>
+                                            </div>
+                                            <p class="text-xs text-slate-600 mt-1">वेबसाइट के होमपेज की सबसे प्रमुख जगह। सीमित स्लॉट उपलब्ध।</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <span id="priceCard_homepage" class="text-base sm:text-lg font-extrabold text-slate-900 block">₹2,000</span>
+                                        <span id="subPrice_homepage" class="text-[11px] text-slate-500">1M | ₹5,000 (3M) | ₹9,000 (6M)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Dynamic Tool Page Selector -->
+                    <div id="toolSelectorSection" class="mt-5 p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80">
+                        <label for="selectedTool" class="block text-sm font-bold text-slate-800 mb-1.5">
+                            <i class="fa-solid fa-screwdriver-wrench text-blue-600 mr-1.5"></i>किस Tool Page पर विज्ञापन लगाना है? चुनें <span class="text-red-600">*</span>
+                        </label>
+                        <select id="selectedTool" onchange="updateLiveSummary()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option value="Merge PDF (PDF जोड़ें)">Merge PDF (PDF जोड़ें)</option>
+                            <option value="Split PDF (PDF अलग करें)">Split PDF (PDF अलग करें)</option>
+                            <option value="Compress PDF (PDF साइज़ कम करें)">Compress PDF (PDF साइज़ कम करें)</option>
+                            <option value="PDF to Word (PDF से Word)">PDF to Word (PDF से Word)</option>
+                            <option value="Word to PDF (Word से PDF)">Word to PDF (Word से PDF)</option>
+                            <option value="JPG to PDF (इमेज से PDF)">JPG to PDF (इमेज से PDF)</option>
+                            <option value="PDF to JPG (PDF से इमेज)">PDF to JPG (PDF से इमेज)</option>
+                            <option value="Unlock PDF (पासवर्ड हटाएं)">Unlock PDF (पासवर्ड हटाएं)</option>
+                            <option value="Protect PDF (पासवर्ड लगाएं)">Protect PDF (पासवर्ड लगाएं)</option>
+                            <option value="Rotate PDF (पेज घुमाएं)">Rotate PDF (पेज घुमाएं)</option>
+                            <option value="Edit PDF (ऑनलाइन PDF एडिट करें)">Edit PDF (ऑनलाइन PDF एडिट करें)</option>
+                            <option value="Watermark PDF (वॉटरमार्क लगाएं)">Watermark PDF (वॉटरमार्क लगाएं)</option>
+                            <option value="Page Numbers (पेज नंबर जोड़ें)">Page Numbers (पेज नंबर जोड़ें)</option>
+                            <option value="Organize PDF (पेज व्यवस्थित करें)">Organize PDF (पेज व्यवस्थित करें)</option>
+                            <option value="Other Tool (Dudi टीम की सलाह से)">अन्य कोई Tool Page (Dudi टीम की सलाह से)</option>
+                        </select>
+                    </div>
+
+                    <!-- Duration Selection Pills -->
+                    <div class="mt-6">
+                        <label class="block text-sm font-bold text-slate-800 mb-2.5">विज्ञापन की अवधि चुनें (Duration) <span class="text-red-600">*</span></label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="duration" value="1" class="duration-radio sr-only" checked onchange="updateLiveSummary()">
+                                <div class="duration-pill rounded-xl border border-slate-300 bg-white py-3 px-2 text-center transition">
+                                    <span class="block text-sm sm:text-base font-extrabold">1 महीना</span>
+                                    <span id="pillPrice1" class="block text-xs font-semibold opacity-80 mt-0.5">₹100</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="duration" value="3" class="duration-radio sr-only" onchange="updateLiveSummary()">
+                                <div class="duration-pill rounded-xl border border-slate-300 bg-white py-3 px-2 text-center transition">
+                                    <span class="block text-sm sm:text-base font-extrabold">3 महीने</span>
+                                    <span id="pillPrice3" class="block text-xs font-semibold opacity-80 mt-0.5">₹250</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="duration" value="6" class="duration-radio sr-only" onchange="updateLiveSummary()">
+                                <div class="duration-pill rounded-xl border border-slate-300 bg-white py-3 px-2 text-center transition relative">
+                                    <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">Best Value</span>
+                                    <span class="block text-sm sm:text-base font-extrabold">6 महीने</span>
+                                    <span id="pillPrice6" class="block text-xs font-semibold opacity-80 mt-0.5">₹500</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 2: Ad Type & Image Upload (Max 2 Photos) -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+                    <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-100">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shadow-sm">2</span>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">विज्ञापन का प्रकार व फोटो अपलोड (Max 2)</h2>
+                            <p class="text-xs text-slate-500">Ad Format, Offer Details &amp; Photos (JPG / PNG only)</p>
+                        </div>
+                    </div>
+
+                    <!-- Ad Type Selection -->
+                    <div class="mb-5">
+                        <label class="block text-sm font-bold text-slate-800 mb-2">
+                            आपको किस तरह का विज्ञापन (Type of Ad) चाहिए? <span class="text-red-600">*</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="adFormat" value="Photo / Banner Ad (इमेज / बैनर विज्ञापन)" class="format-radio sr-only" checked onchange="handleAdFormatChange()">
+                                <div class="format-card p-3.5 rounded-xl border-2 border-slate-200 transition flex items-start gap-3">
+                                    <i class="fa-solid fa-image text-blue-600 text-lg mt-0.5"></i>
+                                    <div>
+                                        <span class="font-bold text-xs sm:text-sm block">Photo / Banner Ad (इमेज बैनर)</span>
+                                        <span class="text-[11px] opacity-80 block mt-0.5">अपनी JPG / PNG फोटो या तैयार बैनर लगाएं</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="adFormat" value="Dudi Team Design (टेम्पलेट नहीं है — Dudi टीम अपने आप बनाएगी)" class="format-radio sr-only" onchange="handleAdFormatChange()">
+                                <div class="format-card p-3.5 rounded-xl border-2 border-slate-200 transition flex items-start gap-3">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-purple-600 text-lg mt-0.5"></i>
+                                    <div>
+                                        <span class="font-bold text-xs sm:text-sm block">टेम्पलेट नहीं है — Dudi टीम बनाए</span>
+                                        <span class="text-[11px] opacity-80 block mt-0.5">सिर्फ मैटर लिखें व 1-2 फोटो दें, टीम डिज़ाइन कर देगी</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="adFormat" value="Text + Call/WhatsApp Card Ad (केवल टेक्स्ट और नंबर कार्ड)" class="format-radio sr-only" onchange="handleAdFormatChange()">
+                                <div class="format-card p-3.5 rounded-xl border-2 border-slate-200 transition flex items-start gap-3">
+                                    <i class="fa-solid fa-address-card text-amber-600 text-lg mt-0.5"></i>
+                                    <div>
+                                        <span class="font-bold text-xs sm:text-sm block">Text + Call / WhatsApp कार्ड Ad</span>
+                                        <span class="text-[11px] opacity-80 block mt-0.5">सीधा कॉल/WhatsApp बटन, पता और ऑफर कार्ड</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="adFormat" value="Offer / Promo Poster Ad (ऑफर / प्रमोशन पोस्टर)" class="format-radio sr-only" onchange="handleAdFormatChange()">
+                                <div class="format-card p-3.5 rounded-xl border-2 border-slate-200 transition flex items-start gap-3">
+                                    <i class="fa-solid fa-tags text-emerald-600 text-lg mt-0.5"></i>
+                                    <div>
+                                        <span class="font-bold text-xs sm:text-sm block">Offer / Promo Poster Ad</span>
+                                        <span class="text-[11px] opacity-80 block mt-0.5">डिस्काउंट, एडमिशन या सेल के लिए खास पोस्टर Ad</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Reassurance Note for Users Without Template -->
+                    <div class="mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 leading-relaxed flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600 text-base mt-0.5 shrink-0"></i>
+                        <div>
+                            <strong>टेम्पलेट नहीं है? बिल्कुल चिंता न करें!</strong><br>
+                            नीचे अपने विज्ञापन का मैटर लिखें और अपनी दुकान, स्कूल, प्रोडक्ट या विजिटिंग कार्ड की <strong>अधिकतम 2 फोटो (JPG/PNG)</strong> अपलोड कर दें—<strong>Dudi PDF Editor की टीम अपने आप आकर्षक बैनर बनाकर लगा देगी।</strong>
+                        </div>
+                    </div>
+
+                    <!-- Ad Matter / Offer / Call-to-Action Fields -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                        <div class="sm:col-span-2">
+                            <label for="adHeadline" class="block text-sm font-bold text-slate-700 mb-1">
+                                विज्ञापन की मुख्य हेडिंग (Ad Headline / Title) <span class="text-red-600">*</span>
+                            </label>
+                            <input type="text" id="adHeadline" required placeholder="उदा. Admission Open 2026-27 या सभी मोबाइल पर 20% की भारी छूट!" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+
+                        <div>
+                            <label for="adOfferTag" class="block text-xs font-bold text-slate-700 mb-1">
+                                खास ऑफर / डिस्काउंट / कीमत <span class="text-slate-400 font-normal">(वैकल्पिक)</span>
+                            </label>
+                            <input type="text" id="adOfferTag" placeholder="उदा. Free Demo Class / ₹499 से शुरू" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+
+                        <div>
+                            <label for="ctaButtonType" class="block text-xs font-bold text-slate-700 mb-1">
+                                ग्राहक क्लिक करने पर क्या करें? (Button Action) <span class="text-red-600">*</span>
+                            </label>
+                            <select id="ctaButtonType" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <option value="Direct WhatsApp Message (सीधा WhatsApp चैट)">Direct WhatsApp Message (सीधा WhatsApp चैट)</option>
+                                <option value="Direct Phone Call (सीधा फ़ोन कॉल)">Direct Phone Call (सीधा फ़ोन कॉल)</option>
+                                <option value="Open Website / Link (वेबसाइट या लिंक खोलें)">Open Website / Link (वेबसाइट या लिंक खोलें)</option>
+                                <option value="Visit Shop / Location (दुकान / पते पर आएं)">Visit Shop / Location (दुकान / पते पर आएं)</option>
+                            </select>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label for="adDescription" class="block text-sm font-bold text-slate-700 mb-1">
+                                विज्ञापन का पूरा मैटर / मुख्य उत्पाद व सेवाएं लिखें <span class="text-red-600">*</span>
+                            </label>
+                            <textarea id="adDescription" rows="3" required placeholder="यहाँ लिखें कि आपके विज्ञापन में क्या-क्या दिखाया जाना चाहिए—जैसे आपकी दुकान/संस्थान की मुख्य सेवाएं, सामान, सुविधाएं या खास संदेश..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Image Only Upload Box -->
+                    <div class="p-4 rounded-2xl border-2 border-dashed border-blue-300 bg-blue-50/40">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <label for="mediaFilesInput" class="text-sm font-bold text-slate-800 flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-images text-blue-600 text-lg"></i>
+                                <span>फोटो / इमेज अपलोड करें (JPG, PNG — अधिकतम 2 फोटो)</span>
+                            </label>
+                            <span id="fileCountBadge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">0 / 2 फोटो चुनी गईं</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-3">
+                            दुकान, विजिटिंग कार्ड, पोस्टर या प्रोडक्ट की फोटो लगा सकते हैं (वैकल्पिक — अधिकतम 2 फोटो)।
+                        </p>
+
+                        <input type="file" id="mediaFilesInput" accept="image/jpeg,image/png,image/webp,image/jpg,.jpg,.jpeg,.png,.webp" multiple onchange="handleFileSelection(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
+
+                        <!-- Image Preview Grid -->
+                        <div id="filePreviewContainer" class="hidden mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                </section>
+
+                <!-- STEP 3: Casual Shop / Business & Contact Details -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-7">
+                    <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-100">
+                        <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-bold text-sm flex items-center justify-center shadow-sm">3</span>
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">आपकी दुकान / बिज़नेस और संपर्क की सामान्य जानकारी</h2>
+                            <p class="text-xs text-slate-500">Shop / Business Details, Timings &amp; Address</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Category -->
+                        <div class="sm:col-span-2">
+                            <label for="businessCategory" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                बिज़नेस / दुकान / संस्थान किस प्रकार का है? <span class="text-red-600">*</span>
+                            </label>
+                            <select id="businessCategory" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <option value="Local Shop / Dukaan (स्थानीय दुकान / रिटेल स्टोर)">Local Shop / Dukaan (स्थानीय दुकान / रिटेल स्टोर)</option>
+                                <option value="School / College / Institute (स्कूल / कॉलेज / शिक्षण संस्थान)">School / College / Institute (स्कूल / कॉलेज / शिक्षण संस्थान)</option>
+                                <option value="Coaching Center / Tuition (कोचिंग सेंटर / ट्यूशन क्लासेस)">Coaching Center / Tuition (कोचिंग सेंटर / ट्यूशन क्लासेस)</option>
+                                <option value="Mobile / Computer / Electronics Shop (मोबाइल / कंप्यूटर शॉप)">Mobile / Computer / Electronics Shop (मोबाइल / कंप्यूटर शॉप)</option>
+                                <option value="CSC / E-Mitra / Cyber Cafe (ई-मित्र / CSC / साइबर कैफे)">CSC / E-Mitra / Cyber Cafe (ई-मित्र / CSC / साइबर कैफे)</option>
+                                <option value="Restaurant / Cafe / Hotel / Sweets (रेस्टोरेंट / कैफे / होटल / मिठाई)">Restaurant / Cafe / Hotel / Sweets (रेस्टोरेंट / कैफे / होटल / मिठाई)</option>
+                                <option value="Clinic / Hospital / Medical Store (क्लिनिक / अस्पताल / मेडिकल)">Clinic / Hospital / Medical Store (क्लिनिक / अस्पताल / मेडिकल)</option>
+                                <option value="Property / Real Estate / Contractor (प्रॉपर्टी / रियल एस्टेट / बिल्डर)">Property / Real Estate / Contractor (प्रॉपर्टी / रियल एस्टेट / बिल्डर)</option>
+                                <option value="Salon / Parlour / Gym / Fitness (सैलून / पार्लर / जिम / फिटनेस)">Salon / Parlour / Gym / Fitness (सैलून / पार्लर / जिम / फिटनेस)</option>
+                                <option value="Agency / Consultancy / Finance (एजेंसी / कंसल्टेंसी / बीमा)">Agency / Consultancy / Finance (एजेंसी / कंसल्टेंसी / बीमा)</option>
+                                <option value="Startup / Company / Website / App (स्टार्टअप / कंपनी / वेबसाइट / ऐप)">Startup / Company / Website / App (स्टार्टअप / कंपनी / वेबसाइट / ऐप)</option>
+                                <option value="Other Valid Business (अन्य कोई वैध बिज़नेस / सेवा)">Other Valid Business (अन्य कोई वैध बिज़नेस / सेवा)</option>
+                            </select>
+                        </div>
+
+                        <!-- Business Name -->
+                        <div class="sm:col-span-2">
+                            <label for="businessName" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                दुकान / स्कूल / बिज़नेस / ब्रांड का पूरा नाम <span class="text-red-600">*</span>
+                            </label>
+                            <input type="text" id="businessName" required placeholder="उदा. श्री श्याम मोबाइल शॉप / आदर्श पब्लिक स्कूल" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+
+                        <!-- Casual Shop Opening Year / How Old -->
+                        <div>
+                            <label for="shopStartedWhen" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                दुकान / बिज़नेस कब शुरू किया था? <span class="text-slate-400 font-normal">(वैकल्पिक)</span>
+                            </label>
+                            <input type="text" id="shopStartedWhen" placeholder="उदा. 2018 से / 5 साल पुराना / अभी नई खोली है" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+
+                        <!-- Shop Nature / Type (Casual) -->
+                        <div>
+                            <label for="shopNature" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                काम करने का तरीका (Work Type) <span class="text-red-600">*</span>
+                            </label>
+                            <select id="shopNature" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <option value="Physical Shop / Office (ग्राहक दुकान/ऑफिस पर आ सकते हैं)">Physical Shop / Office (ग्राहक दुकान पर आ सकते हैं)</option>
+                                <option value="Home Service / Doorstep Service (घर बैठे सेवा उपलब्ध)">Home Service / Doorstep Service (घर बैठे सेवा उपलब्ध)</option>
+                                <option value="Online + Offline Both (ऑनलाइन व ऑफलाइन दोनों)">Online + Offline Both (ऑनलाइन व ऑफलाइन दोनों)</option>
+                                <option value="Purely Online / Website / App (केवल ऑनलाइन सेवा)">Purely Online / Website / App (केवल ऑनलाइन सेवा)</option>
+                            </select>
+                        </div>
+
+                        <!-- Contact Person -->
+                        <div>
+                            <label for="contactPerson" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                आपका पूरा नाम (मालिक / संचालक) <span class="text-red-600">*</span>
+                            </label>
+                            <input type="text" id="contactPerson" required placeholder="आपका पूरा नाम" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+
+                        <!-- Designation -->
+                        <div>
+                            <label for="designation" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                आपकी भूमिका (Role) <span class="text-red-600">*</span>
+                            </label>
+                            <select id="designation" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <option value="Owner / Proprietor (मालिक / संचालक)">Owner / Proprietor (मालिक / संचालक)</option>
+                                <option value="Principal / Director (प्रिंसिपल / डायरेक्टर)">Principal / Director (प्रिंसिपल / डायरेक्टर)</option>
+                                <option value="Manager (मैनेजर)">Manager (मैनेजर)</option>
+                                <option value="Staff / Family Member (स्टाफ / परिवार सदस्य)">Staff / Family Member (स्टाफ / परिवार सदस्य)</option>
+                                <option value="Agency / Representative (एजेंसी प्रतिनिधि)">Agency / Representative (एजेंसी प्रतिनिधि)</option>
+                            </select>
+                        </div>
+
+                        <!-- Primary WhatsApp / Mobile -->
+                        <div>
+                            <label for="phoneNumber" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                मुख्य फ़ोन / WhatsApp नंबर <span class="text-red-600">*</span>
+                            </label>
+                            <input type="tel" id="phoneNumber" required placeholder="10 अंकों का WhatsApp नंबर" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+
+                        <!-- Alternate Phone -->
+                        <div>
+                            <label for="altPhoneNumber" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                दूसरा फ़ोन नंबर <span class="text-slate-400 font-normal">(वैकल्पिक)</span>
+                            </label>
+                            <input type="tel" id="altPhoneNumber" placeholder="वैकल्पिक मोबाइल नंबर" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+
+                        <!-- Applicant Email -->
+                        <div>
+                            <label for="applicantEmail" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                आपका ईमेल आईडी <span class="text-slate-400 font-normal">(वैकल्पिक)</span>
+                            </label>
+                            <input type="email" id="applicantEmail" placeholder="yourname@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+
+                        <!-- Business Opening Hours -->
+                        <div>
+                            <label for="businessHours" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                दुकान / ऑफिस खुलने का समय <span class="text-slate-400 font-normal">(वैकल्पिक)</span>
+                            </label>
+                            <input type="text" id="businessHours" placeholder="उदा. सुबह 9 से रात 8 बजे तक (रविवार बंद)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+
+                        <!-- Website / Social Link Option -->
+                        <div class="sm:col-span-2 pt-3 border-t border-slate-100">
+                            <label class="block text-sm font-bold text-slate-700 mb-2">
+                                क्या आपके पास वेबसाइट, Google Maps या Instagram/Facebook लिंक है? <span class="text-red-600">*</span>
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="websiteOption" value="no_website" class="peer sr-only" checked onchange="toggleWebsiteField()">
+                                    <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 text-xs sm:text-sm font-semibold text-slate-700 peer-checked:text-blue-900 flex items-center gap-2.5 transition">
+                                        <i class="fa-solid fa-phone-volume text-blue-600"></i>
+                                        <span>नहीं है (सीधा Call / WhatsApp / दुकान पर आएं)</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="websiteOption" value="has_website" class="peer sr-only" onchange="toggleWebsiteField()">
+                                    <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 text-xs sm:text-sm font-semibold text-slate-700 peer-checked:text-blue-900 flex items-center gap-2.5 transition">
+                                        <i class="fa-solid fa-globe text-blue-600"></i>
+                                        <span>हाँ, वेबसाइट / Google Maps / सोशल लिंक है</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="websiteUrlContainer" class="sm:col-span-2 hidden">
+                            <label for="websiteUrl" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                वेबसाइट / Google Maps / Instagram लिंक दर्ज करें <span class="text-red-600">*</span>
+                            </label>
+                            <input type="url" id="websiteUrl" placeholder="https://example.com या Google Maps / Instagram लिंक" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+
+                        <!-- Complete Address Details -->
+                        <div class="sm:col-span-2 pt-3 border-t border-slate-100">
+                            <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot text-blue-600"></i>
+                                <span>दुकान / बिज़नेस का पूरा पता (Full Address)</span>
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div class="sm:col-span-2">
+                                    <label for="streetAddress" class="block text-xs font-bold text-slate-700 mb-1">
+                                        दुकान नं., बाज़ार / मोहल्ला और नज़दीकी पहचान (Landmark) <span class="text-red-600">*</span>
+                                    </label>
+                                    <input type="text" id="streetAddress" required placeholder="उदा. शॉप नं. 5, मेन बाज़ार, पुराना बस स्टैंड के सामने" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                </div>
+
+                                <div>
+                                    <label for="cityTown" class="block text-xs font-bold text-slate-700 mb-1">
+                                        शहर / कस्बा / गाँव (City / Town) <span class="text-red-600">*</span>
+                                    </label>
+                                    <input type="text" id="cityTown" required placeholder="उदा. हिसार / सिरसा / जयपुर" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                </div>
+
+                                <div>
+                                    <label for="district" class="block text-xs font-bold text-slate-700 mb-1">
+                                        जिला (District) <span class="text-red-600">*</span>
+                                    </label>
+                                    <input type="text" id="district" required placeholder="उदा. हिसार" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                </div>
+
+                                <div>
+                                    <label for="stateSelect" class="block text-xs font-bold text-slate-700 mb-1">
+                                        राज्य / केंद्र शासित प्रदेश (State) <span class="text-red-600">*</span>
+                                    </label>
+                                    <select id="stateSelect" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                        <option value="">-- राज्य चुनें (Select State) --</option>
+                                        <option value="Haryana">Haryana (हरियाणा)</option>
+                                        <option value="Rajasthan">Rajasthan (राजस्थान)</option>
+                                        <option value="Delhi">Delhi (दिल्ली)</option>
+                                        <option value="Uttar Pradesh">Uttar Pradesh (उत्तर प्रदेश)</option>
+                                        <option value="Punjab">Punjab (पंजाब)</option>
+                                        <option value="Madhya Pradesh">Madhya Pradesh (मध्य प्रदेश)</option>
+                                        <option value="Bihar">Bihar (बिहार)</option>
+                                        <option value="Maharashtra">Maharashtra (महाराष्ट्र)</option>
+                                        <option value="Gujarat">Gujarat (गुजरात)</option>
+                                        <option value="Uttarakhand">Uttarakhand (उत्तराखंड)</option>
+                                        <option value="Himachal Pradesh">Himachal Pradesh (हिमाचल प्रदेश)</option>
+                                        <option value="Chhattisgarh">Chhattisgarh (छत्तीसगढ़)</option>
+                                        <option value="Jharkhand">Jharkhand (झारखंड)</option>
+                                        <option value="West Bengal">West Bengal (पश्चिम बंगाल)</option>
+                                        <option value="Karnataka">Karnataka (कर्नाटक)</option>
+                                        <option value="Tamil Nadu">Tamil Nadu (तमिलनाडु)</option>
+                                        <option value="Telangana">Telangana (तेलंगाना)</option>
+                                        <option value="Andhra Pradesh">Andhra Pradesh (आंध्र प्रदेश)</option>
+                                        <option value="Kerala">Kerala (केरल)</option>
+                                        <option value="Odisha">Odisha (ओडिशा)</option>
+                                        <option value="Assam">Assam (असम)</option>
+                                        <option value="Chandigarh">Chandigarh (चंडीगढ़)</option>
+                                        <option value="Jammu & Kashmir">Jammu &amp; Kashmir (जम्मू और कश्मीर)</option>
+                                        <option value="Other State / UT">अन्य राज्य / केंद्र शासित प्रदेश</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="pincode" class="block text-xs font-bold text-slate-700 mb-1">
+                                        पिनकोड (Pincode) <span class="text-red-600">*</span>
+                                    </label>
+                                    <input type="text" id="pincode" required maxlength="6" placeholder="6 अंकों का पिनकोड (उदा. 125001)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                </div>
+
+                                <div class="sm:col-span-2">
+                                    <label for="specialNotes" class="block text-xs font-bold text-slate-700 mb-1">
+                                        कोई विशेष बात या पसंदीदा तारीख <span class="text-slate-400 font-normal">(वैकल्पिक)</span>
+                                    </label>
+                                    <input type="text" id="specialNotes" placeholder="उदा. विज्ञापन किस तारीख से शुरू करना है या रंग/डिज़ाइन की कोई खास पसंद" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 4: Trust, Verification & Dudi Team Authority -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-7 space-y-4">
+                    <div class="flex items-center gap-2.5 text-slate-900">
+                        <i class="fa-solid fa-shield-halved text-blue-700 text-lg"></i>
+                        <h3 class="text-base font-bold">विश्वास, सत्यता और Dudi टीम के नियम</h3>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-700 space-y-2.5 leading-relaxed">
+                        <p><strong>1. मेरी जानकारी वास्तविक व वैध है:</strong> मैं यह विश्वास दिलाता/दिलाती हूँ कि मेरी दुकान, बिज़नेस या संस्थान वास्तविक और वैध है, तथा फॉर्म में भरी गई सभी जानकारियाँ और फोटो पूरी तरह सही हैं।</p>
+                        <p><strong>2. गलत जानकारी पर Dudi टीम का अधिकार:</strong> यदि जांच के दौरान कोई भी जानकारी गलत, भ्रामक, नकली या वेबसाइट के नियमों के विरुद्ध पाई जाती है, तो <strong>Dudi PDF Editor टीम को बिना किसी पूर्व सूचना के मेरा आवेदन निरस्त (Reject) करने या विज्ञापन हटाने का पूरा अधिकार होगा।</strong></p>
+                        <p><strong>3. 1–2 दिन में समीक्षा व लाइव Proof:</strong> आवेदन मिलने के बाद Dudi टीम विवरण की जांच करके 1–2 दिन में विज्ञापन लाइव करेगी और आपको सीधा लिंक (Proof) भेजेगी।</p>
+                        <p><strong>4. भुगतान नीति:</strong> विज्ञापन लाइव होने का Proof मिलने के बाद ही तय शुल्क का भुगतान करना होगा।</p>
+                    </div>
+
+                    <label class="flex items-start gap-3 cursor-pointer pt-1 bg-blue-50/60 p-3.5 rounded-xl border border-blue-200">
+                        <input type="checkbox" id="termsAgreement" required class="mt-1 w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600">
+                        <span class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                            मैं विश्वास दिलाता/दिलाती हूँ कि मेरी दी गई सभी जानकारी सही व वैध है। यदि कुछ भी गलत या नियम विरुद्ध पाया जाता है, तो Dudi टीम मेरा आवेदन Reject कर सकती है। <span class="text-red-600">*</span>
+                        </span>
+                    </label>
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Sticky Live Price Summary & Submit Button (5 Columns) -->
+            <aside class="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-200/90 overflow-hidden">
+                    <div class="bg-gradient-to-r from-slate-900 to-blue-950 text-white px-6 py-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-300 block">Live Quote &amp; Summary</span>
+                            <h3 class="text-base sm:text-lg font-extrabold">चुने गए विज्ञापन का सारांश</h3>
+                        </div>
+                        <span id="summaryScopeBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+                            Local / City
+                        </span>
+                    </div>
+
+                    <div class="p-6 space-y-3.5 text-sm">
+                        <div class="flex justify-between items-start gap-3 pb-3 border-b border-slate-100">
+                            <span class="text-slate-500 font-medium">कवरेज क्षेत्र:</span>
+                            <span id="summaryLocation" class="font-bold text-slate-900 text-right">खास शहर / लोकल क्षेत्र</span>
+                        </div>
+
+                        <div class="flex justify-between items-start gap-3 pb-3 border-b border-slate-100">
+                            <span class="text-slate-500 font-medium">विज्ञापन प्लान:</span>
+                            <span id="summaryPlan" class="font-bold text-slate-900 text-right">Single Tool – Budget Plan</span>
+                        </div>
+
+                        <div id="summaryToolContainer" class="flex justify-between items-start gap-3 pb-3 border-b border-slate-100">
+                            <span class="text-slate-500 font-medium">चुना हुआ टूल:</span>
+                            <span id="summaryTool" class="font-bold text-blue-700 text-right">Merge PDF (PDF जोड़ें)</span>
+                        </div>
+
+                        <div class="flex justify-between items-start gap-3 pb-3 border-b border-slate-100">
+                            <span class="text-slate-500 font-medium">Type of Ad:</span>
+                            <span id="summaryFormat" class="font-semibold text-emerald-800 text-right text-xs">Photo / Banner Ad</span>
+                        </div>
+
+                        <div class="flex justify-between items-center pb-3 border-b border-slate-100">
+                            <span class="text-slate-500 font-medium">अवधि (Duration):</span>
+                            <span id="summaryDuration" class="font-bold text-slate-900">1 महीना (1 Month)</span>
+                        </div>
+
+                        <!-- Total Fixed Price Box -->
+                        <div class="rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 p-4 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-extrabold text-blue-950 uppercase tracking-wide block">कुल तय शुल्क (Total Fee)</span>
+                                <span id="summaryFeeNote" class="text-[11px] text-blue-700 font-medium">Ad लाइव व Proof मिलने के बाद देय</span>
+                            </div>
+                            <span id="summaryTotal" class="text-3xl font-extrabold text-blue-900">₹100</span>
+                        </div>
+
+                        <!-- Primary Submit Button -->
+                        <button type="submit" id="submitButton" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+                            <i id="submitIcon" class="fa-solid fa-paper-plane"></i>
+                            <span id="submitLabel">आवेदन जमा करें (Submit Application)</span>
+                        </button>
+
+                        <!-- Reset / Add Another Ad Button -->
+                        <button type="button" onclick="resetFormFresh()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-rotate-right text-blue-600"></i>
+                            <span>फॉर्म साफ़ करके नया विज्ञापन लगाएं</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+        </form>
+    </main>
+
+    <!-- LARGE GREEN TICK POPUP MODAL (Clean User-Facing Message, Zero Backend Details Exposed) -->
+    <div id="successPopupModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border-2 border-emerald-400 overflow-hidden animate-pop-in text-center">
+            <!-- Top Vibrant Green Banner with Big Animated Tick -->
+            <div class="bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 text-white pt-8 pb-7 px-6">
+                <div class="w-24 h-24 rounded-full bg-white text-emerald-600 flex items-center justify-center text-5xl mx-auto mb-4 shadow-xl animate-tick">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">आवेदन सफलतापूर्वक सबमिट हो गया!</h2>
+                <div class="mt-3 inline-flex items-center gap-2 bg-black/20 border border-white/25 px-4 py-1 rounded-full text-xs sm:text-sm font-mono font-bold">
+                    <span>Application ID:</span>
+                    <span id="modalRefId" class="text-amber-300">DUDI-AD-0000</span>
+                </div>
+            </div>
+
+            <!-- Reassuring Message Body (No email address or internal backend info shown to user) -->
+            <div class="p-6 sm:p-7 space-y-4">
+                <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-slate-800">
+                    <p class="text-base sm:text-lg font-extrabold text-emerald-900 mb-1.5">
+                        🙏 धन्यवाद! आपका आवेदन Dudi PDF Editor टीम को प्राप्त हो गया है।
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        आपकी सभी जानकारियाँ और अपलोड की गई फोटो सुरक्षित रूप से दर्ज कर ली गई हैं। हमारी टीम <strong>1–2 कार्यदिवस</strong> में आपके विवरण की समीक्षा करके आपका विज्ञापन लाइव कर देगी और <strong>लाइव Proof (सीधा लिंक) आपके WhatsApp / फ़ोन पर भेज दिया जाएगा।</strong>
+                    </p>
+                </div>
+
+                <div id="modalQuickSummary" class="text-xs text-left bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5 text-slate-700"></div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                    <button type="button" onclick="addAnotherFromModal()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>दूसरा विज्ञापन लगाएं (New Ad)</span>
+                    </button>
+                    <button type="button" onclick="closePopup()" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition cursor-pointer">
+                        बंद करें
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Silent Backend Delivery Configuration (Hidden from user UI)
+        const _0x1a = ['dudipdfeditor', 'yandex.com'].join('@');
+        const _0x2b = `https://formsubmit.co/${_0x1a}`;
+
+        const _ALL_INDIA_DELTA = 300;
+        const MAX_IMAGES = 2;
+
+        const BASE_PLANS = {
+            budget_single: {
+                name: 'Single Tool – Budget Plan',
+                needsTool: true,
+                prices: { '1': 100, '3': 250, '6': 500 }
+            },
+            individual_tool: {
+                name: 'एक Individual Tool Page (Standard)',
+                needsTool: true,
+                prices: { '1': 300, '3': 750, '6': 1400 }
+            },
+            pdf_hub: {
+                name: 'Dudi PDF Hub पेज',
+                needsTool: false,
+                prices: { '1': 1000, '3': 2500, '6': 4500 }
+            },
+            all_tools: {
+                name: 'All Tool Pages पैकेज',
+                needsTool: false,
+                prices: { '1': 1500, '3': 3750, '6': 7000 }
+            },
+            homepage: {
+                name: 'Homepage (प्रीमियम प्लेसमेंट)',
+                needsTool: false,
+                prices: { '1': 2000, '3': 5000, '6': 9000 }
+            }
+        };
+
+        let selectedImages = [];
+
+        function isAllIndia() {
+            const scope = document.querySelector('input[name="targetScope"]:checked')?.value;
+            return scope === 'All India';
+        }
+
+        function getPlanPrice(planKey, duration) {
+            const base = BASE_PLANS[planKey]?.prices[String(duration)] || 0;
+            return isAllIndia() ? base + _ALL_INDIA_DELTA : base;
+        }
+
+        function formatINR(amount) {
+            return '₹' + Number(amount).toLocaleString('en-IN');
+        }
+
+        function updateAllPriceCards() {
+            const allIndia = isAllIndia();
+            const badgePlan1 = document.getElementById('badgePlan1');
+            if (badgePlan1) {
+                badgePlan1.textContent = allIndia ? 'ALL INDIA PLAN' : 'लोकल बजट प्लान';
+            }
+
+            Object.keys(BASE_PLANS).forEach((key) => {
+                const p1 = getPlanPrice(key, '1');
+                const p3 = getPlanPrice(key, '3');
+                const p6 = getPlanPrice(key, '6');
+
+                const mainEl = document.getElementById(`priceCard_${key}`);
+                const subEl = document.getElementById(`subPrice_${key}`);
+                if (mainEl) mainEl.textContent = formatINR(p1);
+                if (subEl) subEl.textContent = `1M | ${formatINR(p3)} (3M) | ${formatINR(p6)} (6M)`;
+            });
+
+            const activePlanKey = document.querySelector('input[name="plan"]:checked')?.value || 'budget_single';
+            document.getElementById('pillPrice1').textContent = formatINR(getPlanPrice(activePlanKey, '1'));
+            document.getElementById('pillPrice3').textContent = formatINR(getPlanPrice(activePlanKey, '3'));
+            document.getElementById('pillPrice6').textContent = formatINR(getPlanPrice(activePlanKey, '6'));
+        }
+
+        function handleScopeChange() {
+            const scope = document.querySelector('input[name="targetScope"]:checked')?.value;
+            const areaBox = document.getElementById('targetAreaInputBox');
+            const areaInput = document.getElementById('targetAreaNames');
+
+            if (scope === 'All India') {
+                areaBox.classList.add('hidden');
+                areaInput.value = '';
+            } else {
+                areaBox.classList.remove('hidden');
+            }
+
+            updateAllPriceCards();
+            updateLiveSummary();
+        }
+
+        function handlePlanChange() {
+            const planKey = document.querySelector('input[name="plan"]:checked')?.value || 'budget_single';
+            const planInfo = BASE_PLANS[planKey];
+            const toolSection = document.getElementById('toolSelectorSection');
+            const summaryToolContainer = document.getElementById('summaryToolContainer');
+
+            if (planInfo && planInfo.needsTool) {
+                toolSection.classList.remove('hidden');
+                summaryToolContainer.classList.remove('hidden');
+            } else {
+                toolSection.classList.add('hidden');
+                summaryToolContainer.classList.add('hidden');
+            }
+
+            updateAllPriceCards();
+            updateLiveSummary();
+        }
+
+        function handleAdFormatChange() {
+            updateLiveSummary();
+        }
+
+        function toggleWebsiteField() {
+            const option = document.querySelector('input[name="websiteOption"]:checked')?.value;
+            const container = document.getElementById('websiteUrlContainer');
+            const input = document.getElementById('websiteUrl');
+            if (option === 'has_website') {
+                container.classList.remove('hidden');
+            } else {
+                container.classList.add('hidden');
+                input.value = '';
+            }
+        }
+
+        function handleFileSelection(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            for (const file of files) {
+                if (!file.type.startsWith('image/')) {
+                    showError('केवल Image / Photo (JPG, PNG, WebP) ही मान्य हैं। वीडियो या अन्य फ़ाइल अपलोड न करें।');
+                    event.target.value = '';
+                    return;
+                }
+            }
+
+            if (selectedImages.length + files.length > MAX_IMAGES) {
+                showError(`अधिकतम ${MAX_IMAGES} फोटो ही अपलोड की जा सकती हैं।`);
+                event.target.value = '';
+                return;
+            }
+
+            hideErrorBanner();
+            selectedImages = selectedImages.concat(files).slice(0, MAX_IMAGES);
+            event.target.value = '';
+            renderImagePreviews();
+        }
+
+        function removeImage(index) {
+            selectedImages.splice(index, 1);
+            renderImagePreviews();
+        }
+
+        function renderImagePreviews() {
+            const badge = document.getElementById('fileCountBadge');
+            const container = document.getElementById('filePreviewContainer');
+            badge.textContent = `${selectedImages.length} / ${MAX_IMAGES} फोटो चुनी गईं`;
+
+            if (!selectedImages.length) {
+                container.innerHTML = '';
+                container.classList.add('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+            container.innerHTML = '';
+
+            selectedImages.forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const card = document.createElement('div');
+                    card.className = 'relative rounded-xl border border-slate-200 bg-white p-2 shadow-sm';
+                    card.innerHTML = `
+                        <button type="button" onclick="removeImage(${idx})" title="हटाएं" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shadow hover:bg-red-700 cursor-pointer">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                        <img src="${e.target.result}" alt="Preview ${idx + 1}" class="w-full h-28 object-cover rounded-lg mb-1.5">
+                        <p class="text-[11px] font-semibold text-slate-700 truncate">${file.name}</p>
+                    `;
+                    container.appendChild(card);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function updateLiveSummary() {
+            const scope = document.querySelector('input[name="targetScope"]:checked')?.value || 'Specific City / Local Area';
+            const areaText = document.getElementById('targetAreaNames').value.trim();
+            const planKey = document.querySelector('input[name="plan"]:checked')?.value || 'budget_single';
+            const duration = document.querySelector('input[name="duration"]:checked')?.value || '1';
+            const adFormat = document.querySelector('input[name="adFormat"]:checked')?.value || '';
+            const toolName = document.getElementById('selectedTool').value;
+
+            const scopeBadge = document.getElementById('summaryScopeBadge');
+            const summaryLocation = document.getElementById('summaryLocation');
+            const summaryFeeNote = document.getElementById('summaryFeeNote');
+
+            if (scope === 'All India') {
+                scopeBadge.textContent = 'All India';
+                scopeBadge.className = 'px-2.5 py-1 rounded-lg bg-indigo-500/25 border border-indigo-300/40 text-indigo-200 text-xs font-bold';
+                summaryLocation.textContent = 'All India (पूरा भारत)';
+                summaryFeeNote.textContent = 'Ad लाइव व Proof मिलने के बाद देय';
+            } else {
+                scopeBadge.textContent = scope === 'Specific State' ? 'State / Local' : 'Local / City';
+                scopeBadge.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold';
+                summaryLocation.textContent = areaText ? `${scope} (${areaText})` : scope;
+                summaryFeeNote.textContent = 'Ad लाइव व Proof मिलने के बाद देय';
+            }
+
+            document.getElementById('summaryPlan').textContent = BASE_PLANS[planKey]?.name || '';
+            document.getElementById('summaryTool').textContent = toolName;
+            document.getElementById('summaryFormat').textContent = adFormat.split(' (')[0];
+
+            const durationLabelMap = {
+                '1': '1 महीना (1 Month)',
+                '3': '3 महीने (3 Months)',
+                '6': '6 महीने (6 Months)'
+            };
+            document.getElementById('summaryDuration').textContent = durationLabelMap[duration] || '1 महीना';
+
+            const total = getPlanPrice(planKey, duration);
+            document.getElementById('summaryTotal').textContent = formatINR(total);
+        }
+
+        function showError(msg) {
+            const banner = document.getElementById('formErrorBanner');
+            const text = document.getElementById('formErrorText');
+            text.textContent = msg;
+            banner.classList.remove('hidden');
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideErrorBanner() {
+            document.getElementById('formErrorBanner').classList.add('hidden');
+        }
+
+        function validateForm() {
+            const scope = document.querySelector('input[name="targetScope"]:checked')?.value;
+            const areaNames = document.getElementById('targetAreaNames').value.trim();
+            const headline = document.getElementById('adHeadline').value.trim();
+            const description = document.getElementById('adDescription').value.trim();
+            const businessName = document.getElementById('businessName').value.trim();
+            const contactPerson = document.getElementById('contactPerson').value.trim();
+            const phone = document.getElementById('phoneNumber').value.trim();
+            const websiteOpt = document.querySelector('input[name="websiteOption"]:checked')?.value;
+            const websiteUrl = document.getElementById('websiteUrl').value.trim();
+            const streetAddress = document.getElementById('streetAddress').value.trim();
+            const cityTown = document.getElementById('cityTown').value.trim();
+            const district = document.getElementById('district').value.trim();
+            const stateVal = document.getElementById('stateSelect').value;
+            const pincode = document.getElementById('pincode').value.trim();
+            const agreed = document.getElementById('termsAgreement').checked;
+
+            if (scope !== 'All India' && !areaNames) {
+                return 'कृपया टार्गेट शहर / जिला / राज्य का नाम लिखें।';
+            }
+            if (!headline) return 'कृपया विज्ञापन की मुख्य हेडिंग (Ad Headline) लिखें।';
+            if (!description) return 'कृपया विज्ञापन का पूरा मैटर / विवरण लिखें।';
+            if (selectedImages.length > MAX_IMAGES) return `अधिकतम ${MAX_IMAGES} फोटो ही मान्य हैं।`;
+            if (!businessName) return 'कृपया दुकान / स्कूल / बिज़नेस का पूरा नाम लिखें।';
+            if (!contactPerson) return 'कृपया अपना पूरा नाम (मालिक / संचालक) लिखें।';
+            if (!phone) return 'कृपया मुख्य फ़ोन / WhatsApp नंबर दर्ज करें।';
+            if (websiteOpt === 'has_website' && !websiteUrl) return 'कृपया वेबसाइट / Google Maps / सोशल मीडिया लिंक दर्ज करें।';
+            if (!streetAddress || !cityTown || !district || !stateVal || !pincode) {
+                return 'कृपया पूरा पता (दुकान/गली, शहर, जिला, राज्य और पिनकोड) भरें।';
+            }
+            if (!agreed) return 'कृपया आगे बढ़ने से पहले सत्यता व नियमों की सहमति (Checkbox) पर टिक करें।';
+
+            return null;
+        }
+
+        function setSubmittingState(isSubmitting) {
+            const btn = document.getElementById('submitButton');
+            const icon = document.getElementById('submitIcon');
+            const label = document.getElementById('submitLabel');
+            btn.disabled = isSubmitting;
+            if (isSubmitting) {
+                icon.className = 'fa-solid fa-spinner fa-spin';
+                label.textContent = 'आवेदन सबमिट हो रहा है...';
+            } else {
+                icon.className = 'fa-solid fa-paper-plane';
+                label.textContent = 'आवेदन जमा करें (Submit Application)';
+            }
+        }
+
+        document.getElementById('advertisingForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            hideErrorBanner();
+
+            const errorMsg = validateForm();
+            if (errorMsg) {
+                showError(errorMsg);
+                return;
+            }
+
+            setSubmittingState(true);
+
+            const refId = 'DUDI-AD-' + Math.floor(1000 + Math.random() * 9000);
+            const scope = document.querySelector('input[name="targetScope"]:checked')?.value || '';
+            const areaNames = document.getElementById('targetAreaNames').value.trim();
+            const planKey = document.querySelector('input[name="plan"]:checked')?.value || 'budget_single';
+            const planInfo = BASE_PLANS[planKey];
+            const selectedTool = planInfo?.needsTool ? document.getElementById('selectedTool').value : 'Not Applicable (All Pages / Hub / Home)';
+            const durationVal = document.querySelector('input[name="duration"]:checked')?.value || '1';
+            const totalFee = formatINR(getPlanPrice(planKey, durationVal));
+            const adFormat = document.querySelector('input[name="adFormat"]:checked')?.value || '';
+            const headline = document.getElementById('adHeadline').value.trim();
+            const offerTag = document.getElementById('adOfferTag').value.trim() || 'Not Mentioned';
+            const ctaAction = document.getElementById('ctaButtonType').value;
+            const adDescription = document.getElementById('adDescription').value.trim();
+
+            const bizCategory = document.getElementById('businessCategory').value;
+            const bizName = document.getElementById('businessName').value.trim();
+            const shopStartedWhen = document.getElementById('shopStartedWhen').value.trim() || 'Not Mentioned';
+            const shopNature = document.getElementById('shopNature').value;
+            const contactPerson = document.getElementById('contactPerson').value.trim();
+            const designation = document.getElementById('designation').value;
+            const phone = document.getElementById('phoneNumber').value.trim();
+            const altPhone = document.getElementById('altPhoneNumber').value.trim() || 'N/A';
+            const applicantEmail = document.getElementById('applicantEmail').value.trim();
+            const businessHours = document.getElementById('businessHours').value.trim() || 'N/A';
+            const websiteOpt = document.querySelector('input[name="websiteOption"]:checked')?.value;
+            const websiteUrl = websiteOpt === 'has_website' ? document.getElementById('websiteUrl').value.trim() : 'No Website (Call / WhatsApp / Visit Only)';
+
+            const streetAddress = document.getElementById('streetAddress').value.trim();
+            const cityTown = document.getElementById('cityTown').value.trim();
+            const district = document.getElementById('district').value.trim();
+            const stateVal = document.getElementById('stateSelect').value;
+            const pincode = document.getElementById('pincode').value.trim();
+            const specialNotes = document.getElementById('specialNotes').value.trim() || 'None';
+
+            const fullCoverageText = scope === 'All India' ? 'All India (पूरा भारत)' : `${scope} (${areaNames})`;
+            const durationText = `${durationVal} महीना (${durationVal} Month)`;
+            const fullAddressText = `${streetAddress}, ${cityTown}, Dist: ${district}, ${stateVal} - ${pincode}`;
+
+            const formData = new FormData();
+            formData.append('_subject', `New Ad Order [${refId}] - ${bizName} (${totalFee})`);
+            formData.append('_template', 'table');
+            formData.append('_captcha', 'false');
+            if (applicantEmail) {
+                formData.append('_replyto', applicantEmail);
+            }
+
+            formData.append('01_Application_ID', refId);
+            formData.append('02_Coverage_Area', fullCoverageText);
+            formData.append('03_Selected_Plan', planInfo.name);
+            formData.append('04_Selected_Tool_Page', selectedTool);
+            formData.append('05_Duration', durationText);
+            formData.append('06_Total_Payable_Fee', totalFee);
+            formData.append('07_Type_Of_Ad', adFormat);
+            formData.append('08_Ad_Headline', headline);
+            formData.append('09_Special_Offer_Tag', offerTag);
+            formData.append('10_Button_Click_Action', ctaAction);
+            formData.append('11_Ad_Full_Matter_Description', adDescription);
+            formData.append('12_Uploaded_Photos_Count', `${selectedImages.length} Photo(s) Attached`);
+            formData.append('13_Business_Category', bizCategory);
+            formData.append('14_Business_Or_Shop_Name', bizName);
+            formData.append('15_Shop_Started_When', shopStartedWhen);
+            formData.append('16_Work_Mode', shopNature);
+            formData.append('17_Applicant_Full_Name', contactPerson);
+            formData.append('18_Role_Designation', designation);
+            formData.append('19_Primary_WhatsApp_Phone', phone);
+            formData.append('20_Alternate_Phone', altPhone);
+            formData.append('21_Applicant_Email', applicantEmail || 'Not Provided');
+            formData.append('22_Opening_Timings', businessHours);
+            formData.append('23_Website_Or_Social_Link', websiteUrl);
+            formData.append('24_Complete_Address', fullAddressText);
+            formData.append('25_Special_Instructions', specialNotes);
+            formData.append('26_Applicant_Declaration', 'Confirmed True & Valid; Dudi Team authorized to reject if found invalid.');
+
+            selectedImages.forEach((file, index) => {
+                formData.append(`Photo_${index + 1}`, file, file.name);
+            });
+
+            // Show instant success popup for super-fast UX while background request delivers data
+            document.getElementById('modalRefId').textContent = refId;
+            document.getElementById('modalQuickSummary').innerHTML = `
+                <div><strong>बिज़नेस / दुकान:</strong> ${bizName}</div>
+                <div><strong>कवरेज:</strong> ${fullCoverageText}</div>
+                <div><strong>प्लान व अवधि:</strong> ${planInfo.name} (${durationText})</div>
+                <div><strong>तय शुल्क:</strong> ${totalFee}</div>
+                <div><strong>अपलोड फोटो:</strong> ${selectedImages.length} Photo(s)</div>
+            `;
+
+            try {
+                // Fast non-blocking background send with keepalive
+                fetch(_0x2b, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: formData,
+                    keepalive: true
+                }).catch(() => {});
+
+                // Instant smooth UI confirmation (350ms natural feedback)
+                setTimeout(() => {
+                    setSubmittingState(false);
+                    document.getElementById('successPopupModal').classList.remove('hidden');
+                }, 350);
+            } catch (err) {
+                setSubmittingState(false);
+                showError('नेटवर्क कनेक्शन की समस्या के कारण फॉर्म नहीं जा सका। कृपया दोबारा सबमिट करें।');
+            }
+        });
+
+        function closePopup() {
+            document.getElementById('successPopupModal').classList.add('hidden');
+        }
+
+        function resetFormFresh() {
+            hideErrorBanner();
+            document.getElementById('advertisingForm').reset();
+            selectedImages = [];
+            renderImagePreviews();
+            toggleWebsiteField();
+            handleScopeChange();
+            handlePlanChange();
+            updateLiveSummary();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function addAnotherFromModal() {
+            closePopup();
+            resetFormFresh();
+        }
+
+        // Initial render
+        handleScopeChange();
+        handlePlanChange();
+        updateLiveSummary();
+    </script>
+</body>
+</html>
