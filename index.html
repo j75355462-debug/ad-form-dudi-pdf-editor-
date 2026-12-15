@@ -598,7 +598,7 @@
                             <label for="phoneNumber" class="block text-sm font-bold text-slate-700 mb-1.5">
                                 मुख्य फ़ोन / WhatsApp नंबर <span class="text-red-600">*</span>
                             </label>
-                            <input type="tel" id="phoneNumber" required placeholder="10 अंकों का WhatsApp नंबर" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <input type="tel" id="phoneNumber" required inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10 अंकों का WhatsApp नंबर" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
                         </div>
 
                         <!-- Alternate Phone -->
@@ -612,9 +612,10 @@
                         <!-- Applicant Email -->
                         <div>
                             <label for="applicantEmail" class="block text-sm font-bold text-slate-700 mb-1.5">
-                                आपका ईमेल आईडी <span class="text-slate-400 font-normal">(वैकल्पिक)</span>
+                                आपका ईमेल आईडी <span class="text-red-600">*</span>
                             </label>
-                            <input type="email" id="applicantEmail" placeholder="yourname@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <input type="email" id="applicantEmail" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="yourname@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <p class="text-[11px] text-slate-500 mt-1">सही ईमेल डालें — आवेदन की कॉपी और जानकारी इसी पर आएगी।</p>
                         </div>
 
                         <!-- Business Opening Hours -->
@@ -720,7 +721,7 @@
                                     <label for="pincode" class="block text-xs font-bold text-slate-700 mb-1">
                                         पिनकोड (Pincode) <span class="text-red-600">*</span>
                                     </label>
-                                    <input type="text" id="pincode" required maxlength="6" placeholder="6 अंकों का पिनकोड (उदा. 125001)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                    <input type="text" id="pincode" required inputmode="numeric" maxlength="6" placeholder="6 अंकों का पिनकोड (उदा. 125001)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
                                 </div>
 
                                 <div class="sm:col-span-2">
@@ -868,7 +869,7 @@
     <script>
         // Silent Backend Delivery Configuration (Hidden from user UI)
         const _0x1a = ['dudipdfeditor', 'yandex.com'].join('@');
-        const _0x2b = `https://formsubmit.co/${_0x1a}`;
+        const _0x2b = `https://formsubmit.co/ajax/${_0x1a}`;
 
         const _ALL_INDIA_DELTA = 300;
         const MAX_IMAGES = 2;
@@ -1044,7 +1045,7 @@
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                         <img src="${e.target.result}" alt="Preview ${idx + 1}" class="w-full h-28 object-cover rounded-lg mb-1.5">
-                        <p class="text-[11px] font-semibold text-slate-700 truncate">${file.name}</p>
+                        <p class="text-[11px] font-semibold text-slate-700 truncate">${escapeHtml(file.name)}</p>
                     `;
                     container.appendChild(card);
                 };
@@ -1103,6 +1104,65 @@
             document.getElementById('formErrorBanner').classList.add('hidden');
         }
 
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        const EMAIL_REGEX = /^[a-z0-9](?:[a-z0-9._%+\-]*[a-z0-9])?@[a-z0-9](?:[a-z0-9\-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9\-]*[a-z0-9])?)*\.[a-z]{2,}$/i;
+        const EMAIL_TYPO_FIX = {
+            'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.con': 'gmail.com',
+            'gmail.co': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmaill.com': 'gmail.com', 'gnail.com': 'gmail.com',
+            'gmail.in': 'gmail.com', 'gmail.comm': 'gmail.com', 'gmeil.com': 'gmail.com',
+            'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'yhoo.com': 'yahoo.com',
+            'hotmial.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com'
+        };
+
+        function getEmailError(email) {
+            if (!email) return 'कृपया अपना ईमेल आईडी दर्ज करें — यह ज़रूरी है।';
+            if (/\s/.test(email)) return 'ईमेल में खाली जगह (space) नहीं होनी चाहिए।';
+            if (email.length > 254 || email.includes('..') || !EMAIL_REGEX.test(email)) {
+                return 'ईमेल सही नहीं है। सही फ़ॉर्मेट में लिखें, जैसे: yourname@gmail.com';
+            }
+            const domain = email.split('@')[1].toLowerCase();
+            if (EMAIL_TYPO_FIX[domain]) {
+                return `ईमेल में गलती लग रही है। क्या आपका मतलब ${email.split('@')[0]}@${EMAIL_TYPO_FIX[domain]} है?`;
+            }
+            return null;
+        }
+
+        function normalizePhone(raw) {
+            let d = String(raw).replace(/[\s\-()]/g, '');
+            if (d.startsWith('+91')) d = d.slice(3);
+            else if (d.startsWith('0091')) d = d.slice(4);
+            else if (d.startsWith('91') && d.length === 12) d = d.slice(2);
+            else if (d.startsWith('0') && d.length === 11) d = d.slice(1);
+            return d;
+        }
+
+        function isValidIndianMobile(raw) {
+            return /^[6-9]\d{9}$/.test(normalizePhone(raw));
+        }
+
+        function markFieldError(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('!border-red-500', 'ring-2', 'ring-red-400');
+            const clear = () => {
+                el.classList.remove('!border-red-500', 'ring-2', 'ring-red-400');
+                el.removeEventListener('input', clear);
+                el.removeEventListener('change', clear);
+            };
+            el.addEventListener('input', clear);
+            el.addEventListener('change', clear);
+            try { el.focus({ preventScroll: true }); } catch (_) {}
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function clearAllFieldErrors() {
+            document.querySelectorAll('.\\!border-red-500').forEach((el) => el.classList.remove('!border-red-500', 'ring-2', 'ring-red-400'));
+        }
+
+        // Returns { msg, id } for the first problem found, or null when everything is valid
         function validateForm() {
             const scope = document.querySelector('input[name="targetScope"]:checked')?.value;
             const areaNames = document.getElementById('targetAreaNames').value.trim();
@@ -1111,6 +1171,8 @@
             const businessName = document.getElementById('businessName').value.trim();
             const contactPerson = document.getElementById('contactPerson').value.trim();
             const phone = document.getElementById('phoneNumber').value.trim();
+            const altPhone = document.getElementById('altPhoneNumber').value.trim();
+            const email = document.getElementById('applicantEmail').value.trim();
             const websiteOpt = document.querySelector('input[name="websiteOption"]:checked')?.value;
             const websiteUrl = document.getElementById('websiteUrl').value.trim();
             const streetAddress = document.getElementById('streetAddress').value.trim();
@@ -1120,22 +1182,83 @@
             const pincode = document.getElementById('pincode').value.trim();
             const agreed = document.getElementById('termsAgreement').checked;
 
-            if (scope !== 'All India' && !areaNames) {
-                return 'कृपया टार्गेट शहर / जिला / राज्य का नाम लिखें।';
+            if (scope !== 'All India' && !areaNames) return { id: 'targetAreaNames', msg: 'कृपया टार्गेट शहर / जिला / राज्य का नाम लिखें।' };
+            if (!headline) return { id: 'adHeadline', msg: 'कृपया विज्ञापन की मुख्य हेडिंग (Ad Headline) लिखें।' };
+            if (!description) return { id: 'adDescription', msg: 'कृपया विज्ञापन का पूरा मैटर / विवरण लिखें।' };
+            if (selectedImages.length > MAX_IMAGES) return { id: 'mediaFilesInput', msg: `अधिकतम ${MAX_IMAGES} फोटो ही मान्य हैं।` };
+            if (!businessName) return { id: 'businessName', msg: 'कृपया दुकान / स्कूल / बिज़नेस का पूरा नाम लिखें।' };
+            if (!contactPerson) return { id: 'contactPerson', msg: 'कृपया अपना पूरा नाम (मालिक / संचालक) लिखें।' };
+            if (!phone) return { id: 'phoneNumber', msg: 'कृपया मुख्य फ़ोन / WhatsApp नंबर दर्ज करें।' };
+            if (!isValidIndianMobile(phone)) return { id: 'phoneNumber', msg: 'मोबाइल नंबर सही नहीं है। 10 अंकों का नंबर लिखें (6-9 से शुरू), जैसे 9876543210।' };
+            if (altPhone && !isValidIndianMobile(altPhone)) return { id: 'altPhoneNumber', msg: 'दूसरा मोबाइल नंबर सही नहीं है। 10 अंकों का नंबर लिखें या खाली छोड़ दें।' };
+
+            const emailErr = getEmailError(email);
+            if (emailErr) return { id: 'applicantEmail', msg: emailErr };
+
+            if (websiteOpt === 'has_website') {
+                if (!websiteUrl) return { id: 'websiteUrl', msg: 'कृपया वेबसाइट / Google Maps / सोशल मीडिया लिंक दर्ज करें।' };
+                try {
+                    const u = new URL(websiteUrl);
+                    if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) throw new Error('bad');
+                } catch (_) {
+                    return { id: 'websiteUrl', msg: 'लिंक सही नहीं है। https:// से शुरू होने वाला पूरा लिंक डालें।' };
+                }
             }
-            if (!headline) return 'कृपया विज्ञापन की मुख्य हेडिंग (Ad Headline) लिखें।';
-            if (!description) return 'कृपया विज्ञापन का पूरा मैटर / विवरण लिखें।';
-            if (selectedImages.length > MAX_IMAGES) return `अधिकतम ${MAX_IMAGES} फोटो ही मान्य हैं।`;
-            if (!businessName) return 'कृपया दुकान / स्कूल / बिज़नेस का पूरा नाम लिखें।';
-            if (!contactPerson) return 'कृपया अपना पूरा नाम (मालिक / संचालक) लिखें।';
-            if (!phone) return 'कृपया मुख्य फ़ोन / WhatsApp नंबर दर्ज करें।';
-            if (websiteOpt === 'has_website' && !websiteUrl) return 'कृपया वेबसाइट / Google Maps / सोशल मीडिया लिंक दर्ज करें।';
-            if (!streetAddress || !cityTown || !district || !stateVal || !pincode) {
-                return 'कृपया पूरा पता (दुकान/गली, शहर, जिला, राज्य और पिनकोड) भरें।';
-            }
-            if (!agreed) return 'कृपया आगे बढ़ने से पहले सत्यता व नियमों की सहमति (Checkbox) पर टिक करें।';
+            if (!streetAddress) return { id: 'streetAddress', msg: 'कृपया दुकान / गली का पता भरें।' };
+            if (!cityTown) return { id: 'cityTown', msg: 'कृपया शहर / कस्बे का नाम भरें।' };
+            if (!district) return { id: 'district', msg: 'कृपया जिले का नाम भरें।' };
+            if (!stateVal) return { id: 'stateSelect', msg: 'कृपया राज्य चुनें।' };
+            if (!/^[1-9]\d{5}$/.test(pincode)) return { id: 'pincode', msg: 'पिनकोड सही नहीं है। 6 अंकों का सही पिनकोड लिखें (उदा. 125001)।' };
+            if (!agreed) return { id: 'termsAgreement', msg: 'कृपया आगे बढ़ने से पहले सत्यता व नियमों की सहमति (Checkbox) पर टिक करें।' };
 
             return null;
+        }
+
+        // Resize + compress photos so they reliably fit the mail attachment limit
+        function compressImage(file, maxSide, quality) {
+            return new Promise((resolve) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        let { width, height } = img;
+                        const scale = Math.min(1, maxSide / Math.max(width, height));
+                        width = Math.max(1, Math.round(width * scale));
+                        height = Math.max(1, Math.round(height * scale));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width; canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+                        canvas.toBlob((blob) => {
+                            URL.revokeObjectURL(url);
+                            resolve(blob || null);
+                        }, 'image/jpeg', quality);
+                    } catch (_) { URL.revokeObjectURL(url); resolve(null); }
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+                img.src = url;
+            });
+        }
+
+        async function prepareImages(files) {
+            const out = [];
+            for (let i = 0; i < files.length; i++) {
+                const f = files[i];
+                let blob = null;
+                for (const [side, q] of [[1600, 0.85], [1400, 0.7], [1100, 0.55]]) {
+                    blob = await compressImage(f, side, q);
+                    if (blob && blob.size <= 1.8 * 1024 * 1024) break;
+                }
+                if (!blob) {
+                    if (f.size <= 3 * 1024 * 1024) { out.push({ blob: f, name: f.name }); continue; }
+                    throw new Error('IMG_FAIL:' + f.name);
+                }
+                const base = (f.name || `photo_${i + 1}`).replace(/\.[^.]+$/, '').replace(/[^\w\-]+/g, '_').slice(0, 40) || `photo_${i + 1}`;
+                out.push({ blob, name: `${base}.jpg` });
+            }
+            return out;
         }
 
         function setSubmittingState(isSubmitting) {
@@ -1152,19 +1275,30 @@
             }
         }
 
+        let isSubmittingNow = false;
+
         document.getElementById('advertisingForm').addEventListener('submit', async function (e) {
             e.preventDefault();
+            if (isSubmittingNow) return;
             hideErrorBanner();
+            clearAllFieldErrors();
 
-            const errorMsg = validateForm();
-            if (errorMsg) {
-                showError(errorMsg);
+            const problem = validateForm();
+            if (problem) {
+                showError(problem.msg);
+                markFieldError(problem.id);
                 return;
             }
 
+            if (navigator.onLine === false) {
+                showError('इंटरनेट बंद लग रहा है। कनेक्शन चेक करके दोबारा सबमिट करें।');
+                return;
+            }
+
+            isSubmittingNow = true;
             setSubmittingState(true);
 
-            const refId = 'DUDI-AD-' + Math.floor(1000 + Math.random() * 9000);
+            const refId = 'DUDI-AD-' + Date.now().toString(36).toUpperCase().slice(-5) + Math.floor(10 + Math.random() * 90);
             const scope = document.querySelector('input[name="targetScope"]:checked')?.value || '';
             const areaNames = document.getElementById('targetAreaNames').value.trim();
             const planKey = document.querySelector('input[name="plan"]:checked')?.value || 'budget_single';
@@ -1184,9 +1318,10 @@
             const shopNature = document.getElementById('shopNature').value;
             const contactPerson = document.getElementById('contactPerson').value.trim();
             const designation = document.getElementById('designation').value;
-            const phone = document.getElementById('phoneNumber').value.trim();
-            const altPhone = document.getElementById('altPhoneNumber').value.trim() || 'N/A';
-            const applicantEmail = document.getElementById('applicantEmail').value.trim();
+            const phone = normalizePhone(document.getElementById('phoneNumber').value.trim());
+            const altRaw = document.getElementById('altPhoneNumber').value.trim();
+            const altPhone = altRaw ? normalizePhone(altRaw) : 'N/A';
+            const applicantEmail = document.getElementById('applicantEmail').value.trim().toLowerCase();
             const businessHours = document.getElementById('businessHours').value.trim() || 'N/A';
             const websiteOpt = document.querySelector('input[name="websiteOption"]:checked')?.value;
             const websiteUrl = websiteOpt === 'has_website' ? document.getElementById('websiteUrl').value.trim() : 'No Website (Call / WhatsApp / Visit Only)';
@@ -1201,73 +1336,93 @@
             const fullCoverageText = scope === 'All India' ? 'All India (पूरा भारत)' : `${scope} (${areaNames})`;
             const durationText = `${durationVal} महीना (${durationVal} Month)`;
             const fullAddressText = `${streetAddress}, ${cityTown}, Dist: ${district}, ${stateVal} - ${pincode}`;
+            const categoryShort = bizCategory.split(' (')[0];
 
-            const formData = new FormData();
-            formData.append('_subject', `New Ad Order [${refId}] - ${bizName} (${totalFee})`);
-            formData.append('_template', 'table');
-            formData.append('_captcha', 'false');
-            if (applicantEmail) {
-                formData.append('_replyto', applicantEmail);
-            }
-
-            formData.append('01_Application_ID', refId);
-            formData.append('02_Coverage_Area', fullCoverageText);
-            formData.append('03_Selected_Plan', planInfo.name);
-            formData.append('04_Selected_Tool_Page', selectedTool);
-            formData.append('05_Duration', durationText);
-            formData.append('06_Total_Payable_Fee', totalFee);
-            formData.append('07_Type_Of_Ad', adFormat);
-            formData.append('08_Ad_Headline', headline);
-            formData.append('09_Special_Offer_Tag', offerTag);
-            formData.append('10_Button_Click_Action', ctaAction);
-            formData.append('11_Ad_Full_Matter_Description', adDescription);
-            formData.append('12_Uploaded_Photos_Count', `${selectedImages.length} Photo(s) Attached`);
-            formData.append('13_Business_Category', bizCategory);
-            formData.append('14_Business_Or_Shop_Name', bizName);
-            formData.append('15_Shop_Started_When', shopStartedWhen);
-            formData.append('16_Work_Mode', shopNature);
-            formData.append('17_Applicant_Full_Name', contactPerson);
-            formData.append('18_Role_Designation', designation);
-            formData.append('19_Primary_WhatsApp_Phone', phone);
-            formData.append('20_Alternate_Phone', altPhone);
-            formData.append('21_Applicant_Email', applicantEmail || 'Not Provided');
-            formData.append('22_Opening_Timings', businessHours);
-            formData.append('23_Website_Or_Social_Link', websiteUrl);
-            formData.append('24_Complete_Address', fullAddressText);
-            formData.append('25_Special_Instructions', specialNotes);
-            formData.append('26_Applicant_Declaration', 'Confirmed True & Valid; Dudi Team authorized to reject if found invalid.');
-
-            selectedImages.forEach((file, index) => {
-                formData.append(`Photo_${index + 1}`, file, file.name);
-            });
-
-            // Show instant success popup for super-fast UX while background request delivers data
-            document.getElementById('modalRefId').textContent = refId;
-            document.getElementById('modalQuickSummary').innerHTML = `
-                <div><strong>बिज़नेस / दुकान:</strong> ${bizName}</div>
-                <div><strong>कवरेज:</strong> ${fullCoverageText}</div>
-                <div><strong>प्लान व अवधि:</strong> ${planInfo.name} (${durationText})</div>
-                <div><strong>तय शुल्क:</strong> ${totalFee}</div>
-                <div><strong>अपलोड फोटो:</strong> ${selectedImages.length} Photo(s)</div>
-            `;
-
+            let timer = null;
             try {
-                // Fast non-blocking background send with keepalive
-                fetch(_0x2b, {
+                const images = await prepareImages(selectedImages);
+
+                const formData = new FormData();
+                formData.append('_subject', `New Ad Order [${refId}] | ${categoryShort} | ${bizName} | ${totalFee}`);
+                formData.append('_template', 'table');
+                formData.append('_captcha', 'false');
+                // "email" + "_replyto": reply goes straight to the applicant, and the applicant gets a copy
+                formData.append('email', applicantEmail);
+                formData.append('_replyto', applicantEmail);
+                formData.append('_autoresponse', `नमस्ते ${contactPerson}, आपका विज्ञापन आवेदन (ID: ${refId}) Dudi PDF Editor टीम को मिल गया है। हम 1-2 कार्यदिवस में जांच करके आपके WhatsApp (${phone}) पर लाइव Proof भेजेंगे। धन्यवाद!`);
+
+                formData.append('01_Application_ID', refId);
+                formData.append('02_Business_Category', bizCategory);
+                formData.append('03_Business_Or_Shop_Name', bizName);
+                formData.append('04_Applicant_Full_Name', contactPerson);
+                formData.append('05_Role_Designation', designation);
+                formData.append('06_Primary_WhatsApp_Phone', phone);
+                formData.append('07_Alternate_Phone', altPhone);
+                formData.append('08_Applicant_Email', applicantEmail);
+                formData.append('09_Coverage_Area', fullCoverageText);
+                formData.append('10_Selected_Plan', planInfo.name);
+                formData.append('11_Selected_Tool_Page', selectedTool);
+                formData.append('12_Duration', durationText);
+                formData.append('13_Total_Payable_Fee', totalFee);
+                formData.append('14_Type_Of_Ad', adFormat);
+                formData.append('15_Ad_Headline', headline);
+                formData.append('16_Special_Offer_Tag', offerTag);
+                formData.append('17_Button_Click_Action', ctaAction);
+                formData.append('18_Ad_Full_Matter_Description', adDescription);
+                formData.append('19_Uploaded_Photos_Count', `${images.length} Photo(s) Attached`);
+                formData.append('20_Shop_Started_When', shopStartedWhen);
+                formData.append('21_Work_Mode', shopNature);
+                formData.append('22_Opening_Timings', businessHours);
+                formData.append('23_Website_Or_Social_Link', websiteUrl);
+                formData.append('24_Complete_Address', fullAddressText);
+                formData.append('25_Special_Instructions', specialNotes);
+                formData.append('26_Applicant_Declaration', 'Confirmed True & Valid; Dudi Team authorized to reject if found invalid.');
+                formData.append('27_Submitted_At_IST', new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
+
+                images.forEach((img, index) => {
+                    formData.append(`Photo_${index + 1}`, img.blob, img.name);
+                });
+
+                const controller = new AbortController();
+                timer = setTimeout(() => controller.abort(), 60000);
+
+                const res = await fetch(_0x2b, {
                     method: 'POST',
                     headers: { 'Accept': 'application/json' },
                     body: formData,
-                    keepalive: true
-                }).catch(() => {});
+                    signal: controller.signal
+                });
+                clearTimeout(timer); timer = null;
 
-                // Instant smooth UI confirmation (350ms natural feedback)
-                setTimeout(() => {
-                    setSubmittingState(false);
-                    document.getElementById('successPopupModal').classList.remove('hidden');
-                }, 350);
+                let data = null;
+                try { data = await res.json(); } catch (_) {}
+                const ok = res.ok && data && (data.success === true || data.success === 'true');
+                if (!ok) {
+                    console.error('Form delivery failed:', res.status, data);
+                    throw new Error('DELIVERY_FAILED');
+                }
+
+                // Success popup is shown ONLY after the server confirms delivery
+                document.getElementById('modalRefId').textContent = refId;
+                document.getElementById('modalQuickSummary').innerHTML = `
+                    <div><strong>बिज़नेस / दुकान:</strong> ${escapeHtml(bizName)}</div>
+                    <div><strong>श्रेणी:</strong> ${escapeHtml(categoryShort)}</div>
+                    <div><strong>कवरेज:</strong> ${escapeHtml(fullCoverageText)}</div>
+                    <div><strong>प्लान व अवधि:</strong> ${escapeHtml(planInfo.name)} (${escapeHtml(durationText)})</div>
+                    <div><strong>तय शुल्क:</strong> ${escapeHtml(totalFee)}</div>
+                    <div><strong>ईमेल:</strong> ${escapeHtml(applicantEmail)}</div>
+                    <div><strong>अपलोड फोटो:</strong> ${images.length} Photo(s)</div>
+                `;
+                document.getElementById('successPopupModal').classList.remove('hidden');
             } catch (err) {
+                if (timer) clearTimeout(timer);
+                let msg = 'आवेदन सबमिट नहीं हो पाया। इंटरनेट चेक करके दोबारा "Submit" दबाएं — आपकी भरी हुई जानकारी सुरक्षित है।';
+                if (err && err.name === 'AbortError') msg = 'सर्वर से जवाब आने में बहुत देर लगी। इंटरनेट चेक करके दोबारा सबमिट करें।';
+                else if (err && String(err.message).startsWith('IMG_FAIL')) msg = 'एक फोटो पढ़ी नहीं जा सकी। कृपया उसे हटाकर कोई दूसरी JPG / PNG फोटो लगाएं।';
+                showError(msg);
+            } finally {
+                isSubmittingNow = false;
                 setSubmittingState(false);
-                showError('नेटवर्क कनेक्शन की समस्या के कारण फॉर्म नहीं जा सका। कृपया दोबारा सबमिट करें।');
             }
         });
 
@@ -1277,6 +1432,7 @@
 
         function resetFormFresh() {
             hideErrorBanner();
+            clearAllFieldErrors();
             document.getElementById('advertisingForm').reset();
             selectedImages = [];
             renderImagePreviews();
