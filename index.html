@@ -1277,6 +1277,67 @@
 
         let isSubmittingNow = false;
 
+        function buildFormData(fields) {
+            const fd = new FormData();
+            fields.forEach(([k, v, n]) => (n ? fd.append(k, v, n) : fd.append(k, v)));
+            return fd;
+        }
+
+        // Fallback: submit like a normal HTML form into a hidden iframe (works with photo attachments)
+        function sendViaHiddenForm(fields, refId) {
+            return new Promise((resolve) => {
+                const iframeName = 'dudiHiddenTarget_' + Date.now();
+                const iframe = document.createElement('iframe');
+                iframe.name = iframeName;
+                iframe.style.display = 'none';
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `https://formsubmit.co/${_0x1a}`;
+                form.enctype = 'multipart/form-data';
+                form.target = iframeName;
+                form.style.display = 'none';
+
+                try {
+                    fields.forEach(([k, v, n]) => {
+                        if (n) {
+                            const input = document.createElement('input');
+                            input.type = 'file';
+                            input.name = k;
+                            const dt = new DataTransfer();
+                            dt.items.add(new File([v], n, { type: v.type || 'image/jpeg' }));
+                            input.files = dt.files;
+                            form.appendChild(input);
+                        } else {
+                            const input = document.createElement('input');
+                            input.type = 'hidden';
+                            input.name = k;
+                            input.value = v;
+                            form.appendChild(input);
+                        }
+                    });
+                } catch (err) {
+                    console.error('Hidden form build failed:', err);
+                    resolve(false);
+                    return;
+                }
+
+                let done = false;
+                let loads = 0;
+                const finish = (ok) => {
+                    if (done) return;
+                    done = true;
+                    setTimeout(() => { iframe.remove(); form.remove(); }, 1500);
+                    resolve(ok);
+                };
+                iframe.addEventListener('load', () => { loads++; if (loads >= 1) finish(true); });
+                setTimeout(() => finish(false), 60000);
+
+                document.body.appendChild(iframe);
+                document.body.appendChild(form);
+                form.submit();
+            });
+        }
+
         document.getElementById('advertisingForm').addEventListener('submit', async function (e) {
             e.preventDefault();
             if (isSubmittingNow) return;
@@ -1342,7 +1403,8 @@
             try {
                 const images = await prepareImages(selectedImages);
 
-                const formData = new FormData();
+                const fields = [];
+                const formData = { append(k, v, n) { fields.push([k, v, n]); } };
                 formData.append('_subject', `New Ad Order [${refId}] | ${categoryShort} | ${bizName} | ${totalFee}`);
                 formData.append('_template', 'table');
                 formData.append('_captcha', 'false');
@@ -1383,24 +1445,36 @@
                     formData.append(`Photo_${index + 1}`, img.blob, img.name);
                 });
 
-                const controller = new AbortController();
-                timer = setTimeout(() => controller.abort(), 60000);
+                // Attempt 1: AJAX (we can read the server's answer). Attempt 2 (only if attempt 1 hangs / network fails): normal browser form post.
+                let delivered = false;
+                try {
+                    const controller = new AbortController();
+                    timer = setTimeout(() => controller.abort(), 30000);
+                    const res = await fetch(_0x2b, {
+                        method: 'POST',
+                        headers: { 'Accept': 'application/json' },
+                        body: buildFormData(fields),
+                        signal: controller.signal
+                    });
+                    clearTimeout(timer); timer = null;
 
-                const res = await fetch(_0x2b, {
-                    method: 'POST',
-                    headers: { 'Accept': 'application/json' },
-                    body: formData,
-                    signal: controller.signal
-                });
-                clearTimeout(timer); timer = null;
-
-                let data = null;
-                try { data = await res.json(); } catch (_) {}
-                const ok = res.ok && data && (data.success === true || data.success === 'true');
-                if (!ok) {
-                    console.error('Form delivery failed:', res.status, data);
-                    throw new Error('DELIVERY_FAILED');
+                    let data = null;
+                    try { data = await res.json(); } catch (_) {}
+                    if (res.ok && data && (data.success === true || data.success === 'true')) {
+                        delivered = true;
+                    } else {
+                        console.error('Form delivery failed:', res.status, data);
+                        const m = String((data && data.message) || '').toLowerCase();
+                        if (m.includes('activat')) throw new Error('NEEDS_ACTIVATION');
+                        throw new Error('DELIVERY_FAILED');
+                    }
+                } catch (ajaxErr) {
+                    if (timer) { clearTimeout(timer); timer = null; }
+                    if (ajaxErr && ajaxErr.message === 'NEEDS_ACTIVATION') throw ajaxErr;
+                    console.warn('AJAX send failed, trying normal form post:', ajaxErr);
+                    delivered = await sendViaHiddenForm(fields, refId);
                 }
+                if (!delivered) throw new Error('DELIVERY_FAILED');
 
                 // Success popup is shown ONLY after the server confirms delivery
                 document.getElementById('modalRefId').textContent = refId;
@@ -1418,6 +1492,7 @@
                 if (timer) clearTimeout(timer);
                 let msg = 'आवेदन सबमिट नहीं हो पाया। इंटरनेट चेक करके दोबारा "Submit" दबाएं — आपकी भरी हुई जानकारी सुरक्षित है।';
                 if (err && err.name === 'AbortError') msg = 'सर्वर से जवाब आने में बहुत देर लगी। इंटरनेट चेक करके दोबारा सबमिट करें।';
+                else if (err && err.message === 'NEEDS_ACTIVATION') msg = 'फॉर्म अभी सक्रिय नहीं है। कृपया कुछ देर बाद फिर कोशिश करें।';
                 else if (err && String(err.message).startsWith('IMG_FAIL')) msg = 'एक फोटो पढ़ी नहीं जा सकी। कृपया उसे हटाकर कोई दूसरी JPG / PNG फोटो लगाएं।';
                 showError(msg);
             } finally {
