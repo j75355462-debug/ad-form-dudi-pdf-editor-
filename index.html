@@ -867,9 +867,8 @@
     </div>
 
     <script>
-        // Silent Backend Delivery Configuration (Hidden from user UI)
-        const _0x1a = ['dudipdfeditor', 'yandex.com'].join('@');
-        const _0x2b = `https://formsubmit.co/ajax/${_0x1a}`;
+        // ====== SETUP: paste your Google Apps Script Web App URL here (see setup steps) ======
+        const FORM_ENDPOINT = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
 
         const _ALL_INDIA_DELTA = 300;
         const MAX_IMAGES = 2;
@@ -1277,65 +1276,44 @@
 
         let isSubmittingNow = false;
 
-        function buildFormData(fields) {
-            const fd = new FormData();
-            fields.forEach(([k, v, n]) => (n ? fd.append(k, v, n) : fd.append(k, v)));
-            return fd;
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = () => resolve(String(r.result).split(',')[1] || '');
+                r.onerror = () => reject(new Error('IMG_FAIL'));
+                r.readAsDataURL(blob);
+            });
         }
 
-        // Fallback: submit like a normal HTML form into a hidden iframe (works with photo attachments)
-        function sendViaHiddenForm(fields, refId) {
-            return new Promise((resolve) => {
-                const iframeName = 'dudiHiddenTarget_' + Date.now();
-                const iframe = document.createElement('iframe');
-                iframe.name = iframeName;
-                iframe.style.display = 'none';
-                const form = document.createElement('form');
-                form.method = 'POST';
-                form.action = `https://formsubmit.co/${_0x1a}`;
-                form.enctype = 'multipart/form-data';
-                form.target = iframeName;
-                form.style.display = 'none';
-
+        // Sends JSON to the Apps Script endpoint. Retries once on network problems (server ignores duplicate refId).
+        async function postToServer(payload) {
+            const body = JSON.stringify(payload);
+            let lastErr = null;
+            for (let attempt = 1; attempt <= 2; attempt++) {
+                const controller = new AbortController();
+                const t = setTimeout(() => controller.abort(), 45000);
                 try {
-                    fields.forEach(([k, v, n]) => {
-                        if (n) {
-                            const input = document.createElement('input');
-                            input.type = 'file';
-                            input.name = k;
-                            const dt = new DataTransfer();
-                            dt.items.add(new File([v], n, { type: v.type || 'image/jpeg' }));
-                            input.files = dt.files;
-                            form.appendChild(input);
-                        } else {
-                            const input = document.createElement('input');
-                            input.type = 'hidden';
-                            input.name = k;
-                            input.value = v;
-                            form.appendChild(input);
-                        }
+                    const res = await fetch(FORM_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body,
+                        signal: controller.signal
                     });
+                    clearTimeout(t);
+                    const data = await res.json();
+                    if (data && data.ok === true) return data;
+                    console.error('Server rejected form:', data);
+                    const e = new Error('SERVER_REJECTED');
+                    e.serverError = data && data.error;
+                    throw e;
                 } catch (err) {
-                    console.error('Hidden form build failed:', err);
-                    resolve(false);
-                    return;
+                    clearTimeout(t);
+                    if (err && err.message === 'SERVER_REJECTED') throw err;
+                    lastErr = err;
+                    console.warn('Send attempt ' + attempt + ' failed:', err);
                 }
-
-                let done = false;
-                let loads = 0;
-                const finish = (ok) => {
-                    if (done) return;
-                    done = true;
-                    setTimeout(() => { iframe.remove(); form.remove(); }, 1500);
-                    resolve(ok);
-                };
-                iframe.addEventListener('load', () => { loads++; if (loads >= 1) finish(true); });
-                setTimeout(() => finish(false), 60000);
-
-                document.body.appendChild(iframe);
-                document.body.appendChild(form);
-                form.submit();
-            });
+            }
+            throw lastErr || new Error('NETWORK');
         }
 
         document.getElementById('advertisingForm').addEventListener('submit', async function (e) {
@@ -1445,36 +1423,22 @@
                     formData.append(`Photo_${index + 1}`, img.blob, img.name);
                 });
 
-                // Attempt 1: AJAX (we can read the server's answer). Attempt 2 (only if attempt 1 hangs / network fails): normal browser form post.
-                let delivered = false;
-                try {
-                    const controller = new AbortController();
-                    timer = setTimeout(() => controller.abort(), 30000);
-                    const res = await fetch(_0x2b, {
-                        method: 'POST',
-                        headers: { 'Accept': 'application/json' },
-                        body: buildFormData(fields),
-                        signal: controller.signal
-                    });
-                    clearTimeout(timer); timer = null;
+                if (!FORM_ENDPOINT || FORM_ENDPOINT.startsWith('PASTE_')) throw new Error('NOT_CONFIGURED');
 
-                    let data = null;
-                    try { data = await res.json(); } catch (_) {}
-                    if (res.ok && data && (data.success === true || data.success === 'true')) {
-                        delivered = true;
-                    } else {
-                        console.error('Form delivery failed:', res.status, data);
-                        const m = String((data && data.message) || '').toLowerCase();
-                        if (m.includes('activat')) throw new Error('NEEDS_ACTIVATION');
-                        throw new Error('DELIVERY_FAILED');
-                    }
-                } catch (ajaxErr) {
-                    if (timer) { clearTimeout(timer); timer = null; }
-                    if (ajaxErr && ajaxErr.message === 'NEEDS_ACTIVATION') throw ajaxErr;
-                    console.warn('AJAX send failed, trying normal form post:', ajaxErr);
-                    delivered = await sendViaHiddenForm(fields, refId);
-                }
-                if (!delivered) throw new Error('DELIVERY_FAILED');
+                const photos = [];
+                for (const img of images) photos.push({ name: img.name, data: await blobToBase64(img.blob) });
+
+                const subjectField = fields.find((f) => f[0] === '_subject');
+                const payload = {
+                    refId,
+                    email: applicantEmail,
+                    name: contactPerson,
+                    phone,
+                    subject: subjectField ? subjectField[1] : `New Ad Order [${refId}]`,
+                    fields: fields.filter((f) => !f[2] && !f[0].startsWith('_') && f[0] !== 'email').map((f) => [f[0], String(f[1])]),
+                    photos
+                };
+                await postToServer(payload);
 
                 // Success popup is shown ONLY after the server confirms delivery
                 document.getElementById('modalRefId').textContent = refId;
@@ -1492,7 +1456,8 @@
                 if (timer) clearTimeout(timer);
                 let msg = 'आवेदन सबमिट नहीं हो पाया। इंटरनेट चेक करके दोबारा "Submit" दबाएं — आपकी भरी हुई जानकारी सुरक्षित है।';
                 if (err && err.name === 'AbortError') msg = 'सर्वर से जवाब आने में बहुत देर लगी। इंटरनेट चेक करके दोबारा सबमिट करें।';
-                else if (err && err.message === 'NEEDS_ACTIVATION') msg = 'फॉर्म अभी सक्रिय नहीं है। कृपया कुछ देर बाद फिर कोशिश करें।';
+                else if (err && err.message === 'NOT_CONFIGURED') msg = 'फॉर्म अभी सेट-अप में है (सर्वर लिंक नहीं जुड़ा)। कृपया थोड़ी देर बाद कोशिश करें।';
+                else if (err && err.message === 'SERVER_REJECTED') msg = (err.serverError === 'bad_email') ? 'ईमेल सही नहीं है। कृपया सही ईमेल लिखें।' : 'सर्वर ने आवेदन स्वीकार नहीं किया। कृपया जानकारी जांचकर दोबारा सबमिट करें।';
                 else if (err && String(err.message).startsWith('IMG_FAIL')) msg = 'एक फोटो पढ़ी नहीं जा सकी। कृपया उसे हटाकर कोई दूसरी JPG / PNG फोटो लगाएं।';
                 showError(msg);
             } finally {
